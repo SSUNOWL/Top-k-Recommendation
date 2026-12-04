@@ -1,0 +1,74 @@
+{
+  "experiment_id": "lecture_e_submission_20261204_v1",
+  "scope": "Export the E3 arm (old_f54) as a Kaggle top-20 submission. Candidate sources, itemset counts, rating relations and review profiles are refitted on every supplied training interaction; the reranker and the retriever are reloaded by hash and never refitted.",
+  "shape": [
+    36043,
+    19547
+  ],
+  "items": 19547,
+  "interactions": 615942,
+  "threads": 4,
+  "inputs": {
+    "train_sha256": "183de854f15b440ebbdf332dfa5c4b9a13812009fc637a043e09dc18f378d800",
+    "item_meta_sha256": "fa504996c52ecb12f9d69f2319281b93cd09d31c61515ea9eef05134dd93524d",
+    "reviews": "ssu-data-science-amazon-top-k-recommendation/train_reviews.jsonl"
+  },
+  "features": {
+    "text": {
+      "path": "experiments/metadata_embeddings/item_minilm.npy",
+      "dimension": 384,
+      "l2_normalized_source": true,
+      "sha256": "e7c94537c87c66086d9674d86c4c2921324502bd8163981a536a57d92dfa9482"
+    },
+    "image_features_sha256": "a61e45d3c2bd0a0458536f069bf389cf0a0db807742567aef1032ad296835c64",
+    "image_source": "experiments/lecture_r1_seed42_20261201T161811Z_2483122/cache/siglip",
+    "normalization": "each family L2 normalized independently; zero rows stay zero"
+  },
+  "retriever_run": "lecture_r1_seed42_20261201T161811Z_2483122",
+  "retriever": {
+    "arm": "R2",
+    "outer_final_sha256": "b221d1a89ef2d16fff3585cd7755ba9ce157204d697c1dffa82a6f1f2a9f9af5",
+    "retrieved_width": 1000,
+    "user_block": 512,
+    "retrained": false,
+    "fitted_on": "outer_fit, 556,847 of 615,942 public training rows"
+  },
+  "booster": {
+    "run": "lecture_e_seed42_20261203T023531Z_3814039",
+    "path": "boosters/old_f54/booster.txt",
+    "arm": "old_f54",
+    "sha256": "144cced2274c3e2739664806a9d30d1dc41e8b2d1a44ec9d01bb7a034107f022",
+    "feature_count": 54,
+    "trees": 97,
+    "objective": "lambdarank",
+    "refitted": false,
+    "validation": {
+      "split": "seed42",
+      "hits": 3820,
+      "official_recall20": 0.06470628091334102,
+      "versus_stored_lambdarank_hits": 133,
+      "bootstrap_ci95": [
+        0.00118643,
+        0.00333469
+      ]
+    }
+  },
+  "reviews": {
+    "config": {
+      "max_features": 30000,
+      "min_df": 2,
+      "max_df": 0.98,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "dimensions": 64,
+      "n_iter": 5,
+      "random_state": 20261121,
+      "transform_batch_size": 512
+    },
+    "note": "identical encoder settings to the frozen review_relation_v1 profiles, refitted on every training interaction"
+  },
+  "submission_name": "submission_lecture_e_old_f54_v1.csv",
+  "project_lock": "configs/lecture_e_submission_20261204_v1_project.json"
+}

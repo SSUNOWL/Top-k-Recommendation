@@ -1,0 +1,150 @@
+{
+  "retriever_run": "lecture_r1_seed42_20261201T161811Z_2483122",
+  "prepared_run": "multimodal_p0_lab_seed42_20261125T130307Z_2430407",
+  "diagnostics_run": "multimodal_n0_lab_seed42_20261125T130307Z_2430407",
+  "cf_features": [
+    "knn_score",
+    "ease_score",
+    "content_score",
+    "knn_normalized",
+    "ease_normalized",
+    "content_normalized",
+    "knn_reciprocal_rank100",
+    "ease_reciprocal_rank100",
+    "content_reciprocal_rank100",
+    "source_count100",
+    "fused_score",
+    "log_history_count",
+    "log_item_count"
+  ],
+  "retriever_checkpoints": {
+    "development_best": "198189de4e54d4295feef5de81149d85e25e68544cf8ae2a64e1eb3f5f7baf5c",
+    "outer_final": "b221d1a89ef2d16fff3585cd7755ba9ce157204d697c1dffa82a6f1f2a9f9af5"
+  },
+  "retriever_analysis": [
+    {
+      "path": "analysis/config_snapshot.json",
+      "bytes": 7103,
+      "sha256": "267c6e2b35266623a0024a1436d2a00109e2bf280d83636b68f0d77d74191363"
+    },
+    {
+      "path": "analysis/feature_contract.json",
+      "bytes": 1592860,
+      "sha256": "0ad58af94007d978c2548ddd6ccd4796e4fe2ad429f357be1fc6fd7c7db9ee9a"
+    },
+    {
+      "path": "analysis/R2/checkpoint.json",
+      "bytes": 302,
+      "sha256": "cb73c534b21c2979fb941dbde6b6eeb88990173f37448e67ecb86891b2c85ae5"
+    },
+    {
+      "path": "analysis/R2/results.json",
+      "bytes": 844,
+      "sha256": "14f72b39c142d4c8ba4dc624e9267003a43b19ae983ba4a3e4f67780d813618c"
+    },
+    {
+      "path": "analysis/split_contract.json",
+      "bytes": 1512,
+      "sha256": "513f9cf4a2c6a64508df4eb5927169345005e4fc584412433137003c97c29429"
+    }
+  ],
+  "diagnostics_analysis": [
+    {
+      "path": "analysis/candidate_inner.npz",
+      "bytes": 198639,
+      "sha256": "4e733e4d7142367c8c0bed361a23cc98c1653d6932a3400e2b757b1fdaddb35e"
+    },
+    {
+      "path": "analysis/candidate_outer.npz",
+      "bytes": 206385,
+      "sha256": "62a80245a764bea7d00b4f28c0432965a150fd31b3827aac0686444a9e15fdc2"
+    },
+    {
+      "path": "analysis/baseline_lambdarank.npz",
+      "bytes": 3947722,
+      "sha256": "20706a728a65ec5b28b0de3501059fee42a99e53d33732aa4aa468881f56c782"
+    }
+  ],
+  "baseline_lambdarank_sha256": "20706a728a65ec5b28b0de3501059fee42a99e53d33732aa4aa468881f56c782",
+  "historical_booster_sha256": "73faa874d81101b953208465f16ba7c83f987873b901368d355874f74df4ec2e",
+  "project_inputs": [
+    {
+      "path": "ssu-data-science-amazon-top-k-recommendation/train.csv",
+      "bytes": 16708113,
+      "sha256": "183de854f15b440ebbdf332dfa5c4b9a13812009fc637a043e09dc18f378d800"
+    },
+    {
+      "path": "experiments/metadata_embeddings/item_minilm.npy",
+      "bytes": 30024320,
+      "sha256": "e7c94537c87c66086d9674d86c4c2921324502bd8163981a536a57d92dfa9482"
+    },
+    {
+      "path": "experiments/metadata_v1/graph_title_features_categories.npz",
+      "bytes": 21117710,
+      "sha256": "355c7acee2131b8e64d9e443fc81fdc8123cbd2c9b19a0df0fbbceeafbf127ea"
+    },
+    {
+      "path": "experiments/rating_reranker_v1_compact/seed42/split_manifest.json",
+      "bytes": 681,
+      "sha256": "d7e2faf8f9d3aa0217d199b71839bdc6993cf0a84055edcbbe3646264711dd66"
+    },
+    {
+      "path": "experiments/rating_reranker_v1_compact/seed42/split_rows.npz",
+      "bytes": 1639600,
+      "sha256": "e2b0c93f143aab1f9a08b43b8ee08981e3bd008009c14defd0e207ce1e81d548"
+    },
+    {
+      "path": "experiments/rating_reranker_v1_compact/seed42/training/manifest.json",
+      "bytes": 254644,
+      "sha256": "db540b2f9962fe3a11c3e7b981778e66662a902ef591416622284013e39e8cad"
+    },
+    {
+      "path": "experiments/review_relation_v1/seed42/training/manifest.json",
+      "bytes": 312365,
+      "sha256": "9e6cbdaeef251bfe5848dd32ead89ea3cb1b332c0d493bf9a81bf2d03ec975fc"
+    },
+    {
+      "path": "experiments/review_relation_v1/seed42/evaluation/manifest.json",
+      "bytes": 101931,
+      "sha256": "1a544e6080a3884f6a110ade87f1943fb0e8bad8715a269370c9b7ee54a8c419"
+    },
+    {
+      "path": "experiments/review_relation_v1/seed42/text_inner/manifest.json",
+      "bytes": 1581,
+      "sha256": "618a3fa623b373113851cf6c7652b80456c70bcf80d54b98721166d0edfc2ab1"
+    },
+    {
+      "path": "experiments/review_relation_v1/seed42/text_inner/profiles.npz",
+      "bytes": 13252768,
+      "sha256": "efb170bb96526b59e13ead0f6af7484fce91997fb3b27c01cca3f7ff9f58fe0a"
+    },
+    {
+      "path": "experiments/review_relation_v1/seed42/text_outer/manifest.json",
+      "bytes": 1579,
+      "sha256": "22e7ec9cd8e9babdea0e4b8fa6c94411e8cf797fba3aae7740a351e23ee33234"
+    },
+    {
+      "path": "experiments/review_relation_v1/seed42/text_outer/profiles.npz",
+      "bytes": 13253579,
+      "sha256": "9cc72ce1ced3e7310dd8549cd7dbdbe2fba8ba99e071e69adc2bf36020a20ac8"
+    },
+    {
+      "path": "experiments/lgbm_ranker_v1/seed42/lgbm_ranker.txt",
+      "bytes": 150343,
+      "sha256": "73faa874d81101b953208465f16ba7c83f987873b901368d355874f74df4ec2e"
+    }
+  ],
+  "evidence": {
+    "retriever_archive": "return_lecture_r1_seed42_20261201T161811Z_2483122_attempt01_analysis.tar.gz",
+    "retriever_archive_sha256": "b2961bc5928ef96179c967392725d49cb630d3cb08c4a007f6c9944db9000711",
+    "image_cache_stays_on_lab": "experiments/<retriever_run>/cache/siglip",
+    "old_candidate_cache_stays_on_lab": "experiments/<prepared_run>/cache/<stage>",
+    "verified_on_lab_by": [
+      "retriever checkpoint hashes",
+      "old candidate per-user counts against candidate_<stage>.npz",
+      "recomputed 42 features against the frozen inner blocks",
+      "stored booster reproducing the stored Top-20 on the old pool"
+    ]
+  },
+  "note": "retriever_analysis and diagnostics_analysis paths are relative to the named lab run folder."
+}

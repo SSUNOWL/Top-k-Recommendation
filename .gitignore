@@ -1,0 +1,47 @@
+# Local data and experiment artifacts
+/ssu-data-science-amazon-top-k-recommendation/
+/experiments/
+/lab_results/
+/transfer_lab_updates/
+/outputs/
+/tmp/
+/제출/
+/.cache/
+*.csv
+*.tsv
+*.jsonl
+*.npy
+*.npz
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.safetensors
+*.zip
+*.tar.gz
+*.tgz
+*.log
+*.ipynb
+*.docx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+# Only verification source belongs under reports/.
+/reports/**/*
+!/reports/**/
+!/reports/**/*.py
+# Python and local credentials
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+.venv*/
+venv/
+.env
+.env.*
+.kaggle/
+kaggle.json
+access_token
+.DS_Store

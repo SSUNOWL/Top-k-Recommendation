@@ -1,0 +1,184 @@
+{
+  "files": [
+    {
+      "path": "configs/multimodal_n0_20261125_v1_inputs.json",
+      "sha256": "0dec4ba712efa63443710ba4d23202fa431f54ca29647c83fb0a41f3312db74d",
+      "bytes": 17376
+    },
+    {
+      "path": "configs/multimodal_n0_lab_20261125_v1.json",
+      "sha256": "e4cbc6bf382e59040d4b1ee38dca933d42b9b95c11bc9b8ecbeffb21503c35e3",
+      "bytes": 1973
+    },
+    {
+      "path": "configs/multimodal_n0_lab_20261125_v1_review.json",
+      "sha256": "7c0f33e0e0e56950e99258b2e48f5769eb75c9bb87fc75ae7b308e4280370da8",
+      "bytes": 202993
+    },
+    {
+      "path": "recommendation/benchmark_protocol.py",
+      "sha256": "240521398a7b478cb0582b4f5490a22c54d9a246b7658dd9ac5166688c01e931",
+      "bytes": 7881
+    },
+    {
+      "path": "recommendation/blend_rankings.py",
+      "sha256": "3cd40b4d7ce950b8ff1344bb6659435b91cfc92a4f635193ce1cbaef98d354c4",
+      "bytes": 5319
+    },
+    {
+      "path": "recommendation/candidate_ranking.py",
+      "sha256": "303f0f62e5d83557db408d4004481274bbcee6c3b72d0b91ac4c0720bd90d64b",
+      "bytes": 2385
+    },
+    {
+      "path": "recommendation/collaborative_relations.py",
+      "sha256": "81f38c9321210286d20a543499df561ba7723a2827045d54c3405c996369638b",
+      "bytes": 3515
+    },
+    {
+      "path": "recommendation/ease_cpu_bounded.py",
+      "sha256": "2f4ed8483907cd2ef6af16160ae515088ae3baa149c0602e2d0b5b32742c4546",
+      "bytes": 1274
+    },
+    {
+      "path": "recommendation/ease_gpu.py",
+      "sha256": "45fca80a8170ad4d60a4c211a192e24bc88220f7447d069f715977bc3316ebd5",
+      "bytes": 6853
+    },
+    {
+      "path": "recommendation/fast_benchmark_ranking.py",
+      "sha256": "227b75625f5eee3b70211289624ab5e40bb0869c6aacf600a44819f23e9624c3",
+      "bytes": 1398
+    },
+    {
+      "path": "recommendation/fixtures/multimodal_cf_tie_1053.npz",
+      "sha256": "509321bd6f9106d42b869a0f8384d49a53a1fb12a4904d4cb3bda89842bc577a",
+      "bytes": 1948
+    },
+    {
+      "path": "recommendation/itemknn.py",
+      "sha256": "18cd26c7bb4e0db96daf87ad716dc9be715f7fe2cf3842737caf3894fd1496c8",
+      "bytes": 12902
+    },
+    {
+      "path": "recommendation/itemset_features.py",
+      "sha256": "4d57c5e20f091a5746a94fd4498a850d0bbceaae442db826611189502f813658",
+      "bytes": 5085
+    },
+    {
+      "path": "recommendation/itemset_low_memory_training.py",
+      "sha256": "1534ca3c36dfe69aeb16ca25b7079dbbeb99ab242c30e7bddd6a6f7cfff52099",
+      "bytes": 5745
+    },
+    {
+      "path": "recommendation/itemset_tree_inference.py",
+      "sha256": "29529a8240ce4c0894f216bdd8958a73d0aca9ac642d40170597161443c7d1a3",
+      "bytes": 2349
+    },
+    {
+      "path": "recommendation/metadata_hybrid.py",
+      "sha256": "dc56aa6d1ba72e2dc63c502cb28a6eeaad120c773eeaf7f74a34fc32829773a1",
+      "bytes": 14731
+    },
+    {
+      "path": "recommendation/multimodal_cf_validation.py",
+      "sha256": "8c572712dec94b0761c092737a64e60c92be3e0fa7c7efe12b79f5489d0e0a37",
+      "bytes": 5279
+    },
+    {
+      "path": "recommendation/multimodal_n0_data.py",
+      "sha256": "9b3ed161c77fe207ef85db0e35a36917229302e75efefdb67b763087f1abc43a",
+      "bytes": 24198
+    },
+    {
+      "path": "recommendation/multimodal_n0_data_v2.py",
+      "sha256": "90c014f07dc3846aa869c9d246863d8db478fb9ec576b5d19e2a169cac246f68",
+      "bytes": 26111
+    },
+    {
+      "path": "recommendation/multimodal_n0_lab_data.py",
+      "sha256": "b4563f8577a75cae137224ae36f93b3bb4ebd36b5861ef8b2c83a0426b191d0f",
+      "bytes": 10239
+    },
+    {
+      "path": "recommendation/multimodal_n0_model.py",
+      "sha256": "13d384c37bffd1e1fc76bc498912d1d670cd6542838f496c53b0c51edc3ba0d9",
+      "bytes": 5685
+    },
+    {
+      "path": "recommendation/rating_features.py",
+      "sha256": "ae45f28de254fdc2ef77855fe606788c9d227ca9a3751bbf95a9bbcf4da72258",
+      "bytes": 7086
+    },
+    {
+      "path": "recommendation/review_features.py",
+      "sha256": "a84b310a92de93908cbbd9cdf0a488a2d3bf3971b91e281621d36d10a34a7d1b",
+      "bytes": 10914
+    },
+    {
+      "path": "recommendation/run_fixed_benchmark.py",
+      "sha256": "1cc749adf6cfe2d16d4ec616f8eb4ccc5256a3453519018ac5272f4c3be4e42f",
+      "bytes": 21120
+    },
+    {
+      "path": "recommendation/run_itemset_reranker.py",
+      "sha256": "f8bca986d4b47ff6e3ce38b656d56dbca785f93c23ba407dc1b280e27f149814",
+      "bytes": 16242
+    },
+    {
+      "path": "recommendation/run_lgbm_ranker.py",
+      "sha256": "688e275d258e3157f7ab59d597a847ca9c738220d7888a799d72e41f4412b1f6",
+      "bytes": 22338
+    },
+    {
+      "path": "recommendation/run_multimodal_n0.py",
+      "sha256": "054a6bdc0e1aa242cd028633d851917a2607dc507fcf76001f68879770d87dd5",
+      "bytes": 29467
+    },
+    {
+      "path": "recommendation/run_multimodal_n0_lab.py",
+      "sha256": "53ac0bf7052c18d33ea325cfd8fd5a74c8370547e6c9779d11a804a39c8255a5",
+      "bytes": 6353
+    },
+    {
+      "path": "recommendation/run_multimodal_n0_v2.py",
+      "sha256": "873bf18eecac2ab7c1fe3041e0b5b7a74b9a9c9b842ef99be7c93c80c8dd0591",
+      "bytes": 30095
+    },
+    {
+      "path": "recommendation/run_rating_reranker.py",
+      "sha256": "86029dae769df0c5d276ad6fcd43718182b816e8b02f7b706e3985920b465b18",
+      "bytes": 24832
+    },
+    {
+      "path": "recommendation/run_review_relation.py",
+      "sha256": "8df98da81f520df721a9e47679c8a257306c628f2fd0a1fc4df3f16aa80ce771",
+      "bytes": 18789
+    },
+    {
+      "path": "recommendation/test_multimodal_n0.py",
+      "sha256": "062e4ed3c4f2e18229c03a9596eaa69d1fd3c8fb0db0c8aa0105b5a69f8fef05",
+      "bytes": 25122
+    },
+    {
+      "path": "recommendation/test_multimodal_n0_lab.py",
+      "sha256": "82a6649d0154748775b84ba0521b5ad7f6e4efbcea169d2146a817ab68be4a12",
+      "bytes": 11121
+    },
+    {
+      "path": "recommendation/test_multimodal_n0_v2.py",
+      "sha256": "6409e7466a770ee8f99b940fe410d4dff5f09ae0bcd5d34371a51b10a837e532",
+      "bytes": 29225
+    },
+    {
+      "path": "recommendation/vlm_attributes_io.py",
+      "bytes": 16185,
+      "sha256": "3646968468c6116ca518478a644f75c203876b2025c903acc2d628fee17f8a09"
+    },
+    {
+      "path": "recommendation/vlm_attributes_schema.py",
+      "bytes": 12011,
+      "sha256": "0a6270d0ed36d513c07ac91b701ef983392f8e828007f0fdc385def62ca7acfe"
+    }
+  ]
+}

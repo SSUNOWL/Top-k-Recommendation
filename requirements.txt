@@ -1,0 +1,18 @@
+# Direct dependencies of the published implementation.
+# Use a CUDA-compatible torch/torchvision pair in the lab environment.
+numpy
+pandas
+scipy
+scikit-learn
+threadpoolctl
+numba
+psutil
+joblib
+lightgbm
+narwhals
+torch
+torchvision
+transformers==4.57.6
+huggingface-hub
+safetensors
+Pillow

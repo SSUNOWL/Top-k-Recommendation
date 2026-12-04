@@ -1,0 +1,10 @@
+{
+  "experiment_id": "review-relation-v1",
+  "parent_experiment": "experiments/rating_reranker_v1_compact",
+  "splits": ["seed42", "fresh20261120"],
+  "arms": ["baseline", "relations", "reviews", "reviews_relations"],
+  "primary_arm": "reviews_relations",
+  "threads": 4,
+  "text": {"max_features": 30000, "min_df": 2, "max_df": 0.98, "ngram_range": [1, 2], "dimensions": 64, "n_iter": 5, "random_state": 20261121, "transform_batch_size": 512},
+  "scope": "Existing 22-feature pair/triple baseline plus only review-text affinity features and/or the previous 12 rating-conditioned user-item relation features. No item/user aggregate rating-quality features, candidate expansion, images, review-order artifact, timestamps, helpful votes, or verified-purchase features. Same nested splits, candidates, sampled labels/weights and tree settings as the parent. All text fitting and profiles use fitting user-item pairs only; reviews join by keys, never file position. Both splits have prior exposure; exploratory comparison, no submission."
+}

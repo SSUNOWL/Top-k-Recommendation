@@ -1,0 +1,58 @@
+{
+  "experiment_id": "lgbm-ranker-v1",
+  "parent_experiment": "experiments/review_relation_v1",
+  "sample_experiment": "experiments/rating_reranker_v1_compact",
+  "frozen_control_arm": "reviews_relations",
+  "splits": ["seed42", "fresh20261120"],
+  "arms": ["hgb_control", "lgbm_binary", "lgbm_ranker"],
+  "primary_comparison": "lgbm_ranker_minus_lgbm_binary",
+  "secondary_comparisons": ["lgbm_binary_minus_hgb_control", "lgbm_ranker_minus_hgb_control"],
+  "threads": 4,
+  "num_boost_round": 120,
+  "lightgbm": {
+    "shared": {
+      "learning_rate": 0.08,
+      "num_leaves": 15,
+      "min_data_in_leaf": 100,
+      "lambda_l1": 0.0,
+      "lambda_l2": 10.0,
+      "min_gain_to_split": 0.0,
+      "min_sum_hessian_in_leaf": 0.001,
+      "max_depth": -1,
+      "max_bin": 255,
+      "min_data_in_bin": 3,
+      "bin_construct_sample_cnt": 200000,
+      "feature_fraction": 1.0,
+      "bagging_fraction": 1.0,
+      "bagging_freq": 0,
+      "extra_trees": false,
+      "linear_tree": false,
+      "use_missing": false,
+      "zero_as_missing": false,
+      "max_delta_step": 0.0,
+      "num_threads": 4,
+      "force_row_wise": true,
+      "deterministic": true,
+      "seed": 314159,
+      "data_random_seed": 314159,
+      "feature_fraction_seed": 314159,
+      "bagging_seed": 314159,
+      "verbosity": 1
+    },
+    "binary": {"objective": "binary", "boost_from_average": true},
+    "ranker": {"objective": "lambdarank", "label_gain": [0, 1], "lambdarank_truncation_level": 20,
+               "lambdarank_norm": true, "sigmoid": 1.0, "boost_from_average": false}
+  },
+  "hgb_control_parameters": {
+    "loss": "log_loss", "learning_rate": 0.08, "max_iter": 120, "max_leaf_nodes": 15,
+    "min_samples_leaf": 100, "l2_regularization": 10.0, "early_stopping": false, "random_state": 314159
+  },
+  "parameter_mapping_notes": [
+    "learning_rate 0.08, 120 boosting rounds, 15 leaves, 100 minimum samples per leaf and L2 = 10 are carried over from the fixed HistGradientBoostingClassifier settings; both new models share them exactly.",
+    "min_sum_hessian_in_leaf = 0.001 is a LightGBM-only leaf constraint with no HistGradientBoostingClassifier counterpart; it is kept at the library default and applied identically to both new models.",
+    "max_bin 255 matches the 255 value bins of the control, but the two libraries select bin edges with different sampling code, so identical thresholds are not expected.",
+    "LightGBM grows leaf-wise with min_gain_to_split 0 and no row or column subsampling, closest to the control; leaf value shrinkage, gradient rounding and tie handling still differ between the libraries.",
+    "lambdarank_truncation_level 20 and the top-20 output size were fixed in this file before any score was computed; no early stopping and no validation set are used by either new model."
+  ],
+  "scope": "Same nested splits, same candidates, same 42 reviews+relations features, same sampled rows, labels and inverse-probability row weights as the frozen reviews_relations arm. Only the learner changes: the frozen HistGradientBoosting control, a LightGBM binary classifier and a LightGBM LambdaRank model. No feature, candidate, split, sampling, cutoff or hyperparameter search. LambdaRank query groups are real user_id groups, never file batches or single rows. LambdaRank optimises an NDCG surrogate, not the official Recall@20. Both splits had prior exposure, so this is an exploratory learner comparison, not a new test. No submission and no Kaggle interaction."
+}

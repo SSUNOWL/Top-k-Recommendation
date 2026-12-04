@@ -1,0 +1,5 @@
+# Preserve the bytes used by the experiment's SHA-256 source locks.
+*.py -text
+*.json -text
+*.md text eol=lf
+*.txt text eol=lf

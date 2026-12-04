@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "path": "configs/fixed_validation_v1.json",
+      "bytes": 3157,
+      "sha256": "8b936935ddc11fc93bc6a421512092aad50482fc91e95eccd47d6e7bd0c2a538"
+    },
+    {
+      "path": "recommendation/ease_cpu_bounded.py",
+      "bytes": 1274,
+      "sha256": "2f4ed8483907cd2ef6af16160ae515088ae3baa149c0602e2d0b5b32742c4546"
+    },
+    {
+      "path": "recommendation/fast_benchmark_ranking.py",
+      "bytes": 1398,
+      "sha256": "227b75625f5eee3b70211289624ab5e40bb0869c6aacf600a44819f23e9624c3"
+    },
+    {
+      "path": "recommendation/itemknn.py",
+      "bytes": 12902,
+      "sha256": "18cd26c7bb4e0db96daf87ad716dc9be715f7fe2cf3842737caf3894fd1496c8"
+    },
+    {
+      "path": "recommendation/multimodal_cf_validation.py",
+      "bytes": 5279,
+      "sha256": "8c572712dec94b0761c092737a64e60c92be3e0fa7c7efe12b79f5489d0e0a37"
+    },
+    {
+      "path": "recommendation/multimodal_images_common.py",
+      "bytes": 3122,
+      "sha256": "31a4bc274b1d120d2d91dfabd2d20ce63862acd575f2dcfdb0f20a8fb3104d14"
+    },
+    {
+      "path": "recommendation/multimodal_n0_data_v2.py",
+      "bytes": 26111,
+      "sha256": "90c014f07dc3846aa869c9d246863d8db478fb9ec576b5d19e2a169cac246f68"
+    },
+    {
+      "path": "recommendation/multimodal_n0_model.py",
+      "bytes": 5685,
+      "sha256": "13d384c37bffd1e1fc76bc498912d1d670cd6542838f496c53b0c51edc3ba0d9"
+    },
+    {
+      "path": "recommendation/run_fixed_benchmark.py",
+      "bytes": 21120,
+      "sha256": "1cc749adf6cfe2d16d4ec616f8eb4ccc5256a3453519018ac5272f4c3be4e42f"
+    },
+    {
+      "path": "recommendation/run_multimodal_n0_v2.py",
+      "bytes": 30095,
+      "sha256": "873bf18eecac2ab7c1fe3041e0b5b7a74b9a9c9b842ef99be7c93c80c8dd0591"
+    }
+  ]
+}

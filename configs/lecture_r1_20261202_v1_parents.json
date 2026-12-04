@@ -1,0 +1,153 @@
+{
+  "image_run": "multimodal_images_seed42_20261125T134813Z_2553914",
+  "prepared_run": "multimodal_p0_lab_seed42_20261125T130307Z_2430407",
+  "diagnostics_run": "multimodal_n0_lab_seed42_20261125T130307Z_2430407",
+  "cf_features": [
+    "knn_score",
+    "ease_score",
+    "content_score",
+    "knn_normalized",
+    "ease_normalized",
+    "content_normalized",
+    "knn_reciprocal_rank100",
+    "ease_reciprocal_rank100",
+    "content_reciprocal_rank100",
+    "source_count100",
+    "fused_score",
+    "log_history_count",
+    "log_item_count"
+  ],
+  "image_analysis": [
+    {
+      "path": "analysis/image_downloads.json",
+      "bytes": 13479596,
+      "sha256": "10ea147d0d40e79744de645db9eecc36387eed6aa64993bf17e491a267d9d1a4"
+    },
+    {
+      "path": "analysis/visual_manifest.json",
+      "bytes": 3002717,
+      "sha256": "66cc0a69837beeb9f7f6a09b6c6d31da5bb6d7a255b26cad046ae09ae193b109"
+    },
+    {
+      "path": "analysis/vision_environment.json",
+      "bytes": 1833,
+      "sha256": "b16ee4e51132583e0eabd416fb3daeb0e7e2af8cbb9972648a7025a6ee2b0922"
+    }
+  ],
+  "prepared_analysis": [
+    {
+      "path": "analysis/candidate_inner.npz",
+      "bytes": 198639,
+      "sha256": "4e733e4d7142367c8c0bed361a23cc98c1653d6932a3400e2b757b1fdaddb35e"
+    },
+    {
+      "path": "analysis/candidate_outer.npz",
+      "bytes": 206385,
+      "sha256": "62a80245a764bea7d00b4f28c0432965a150fd31b3827aac0686444a9e15fdc2"
+    },
+    {
+      "path": "analysis/users.npz",
+      "bytes": 50615,
+      "sha256": "c3d54110a317d420f8cadf2b84c56fa6054830644308704e290182b2c161b6fc"
+    },
+    {
+      "path": "analysis/split_rows.npz",
+      "bytes": 1784894,
+      "sha256": "d3522907b6e42767735c60b9ca6371bc8bd4fbff1d9e951f92babeff38ba0ca5"
+    },
+    {
+      "path": "analysis/candidate_diagnostics.json",
+      "bytes": 4890,
+      "sha256": "fb169db535084aee16e013481c1d6777ff757c311609fb9a0aaa3859640a8648"
+    }
+  ],
+  "project_inputs": [
+    {
+      "path": "ssu-data-science-amazon-top-k-recommendation/train.csv",
+      "bytes": 16708113,
+      "sha256": "183de854f15b440ebbdf332dfa5c4b9a13812009fc637a043e09dc18f378d800"
+    },
+    {
+      "path": "ssu-data-science-amazon-top-k-recommendation/item_meta.jsonl",
+      "bytes": 56622540,
+      "sha256": "fa504996c52ecb12f9d69f2319281b93cd09d31c61515ea9eef05134dd93524d"
+    },
+    {
+      "path": "experiments/metadata_embeddings/item_minilm.npy",
+      "bytes": 30024320,
+      "sha256": "e7c94537c87c66086d9674d86c4c2921324502bd8163981a536a57d92dfa9482"
+    },
+    {
+      "path": "experiments/rating_reranker_v1_compact/seed42/split_manifest.json",
+      "bytes": 681,
+      "sha256": "d7e2faf8f9d3aa0217d199b71839bdc6993cf0a84055edcbbe3646264711dd66"
+    },
+    {
+      "path": "experiments/rating_reranker_v1_compact/seed42/split_rows.npz",
+      "bytes": 1639600,
+      "sha256": "e2b0c93f143aab1f9a08b43b8ee08981e3bd008009c14defd0e207ce1e81d548"
+    }
+  ],
+  "reference": {
+    "run": "multimodal_42_seed42_20261126T121949Z_183663",
+    "baselines": {
+      "N0": {
+        "hits": 3559,
+        "official_recall20": 0.06028524967816248,
+        "official_denominator": 59036
+      },
+      "hgb": {
+        "hits": 3676,
+        "official_recall20": 0.062267091266345956,
+        "official_denominator": 59036
+      },
+      "lambdarank": {
+        "hits": 3687,
+        "official_recall20": 0.062453418253269194,
+        "official_denominator": 59036
+      },
+      "F0": {
+        "hits": 3706,
+        "official_recall20": 0.0627752557761366,
+        "official_denominator": 59036
+      },
+      "F1": {
+        "hits": 3667,
+        "official_recall20": 0.06211464191340877,
+        "official_denominator": 59036
+      },
+      "F2": {
+        "hits": 3666,
+        "official_recall20": 0.06209770309641575,
+        "official_denominator": 59036
+      },
+      "N1": {
+        "hits": 3482,
+        "official_recall20": 0.058980960769699844,
+        "official_denominator": 59036
+      },
+      "N2": {
+        "hits": 3481,
+        "official_recall20": 0.05896402195270682,
+        "official_denominator": 59036
+      }
+    },
+    "source": "returned comparison.json of the 42-feature run",
+    "candidate_scope": "fixed small candidate pool; the new arms retrieve over the whole catalogue"
+  },
+  "evidence": {
+    "image_return_archive_sha256": "see LAB_EXPERIMENT_HANDOFF.md 19.9",
+    "reference_return_archive_sha256": "see LAB_EXPERIMENT_HANDOFF.md 19.11",
+    "cache_not_returned": [
+      "cache/visual/tokens.npy",
+      "cache/visual/mask.npy",
+      "cache/<stage>/batch_*.npz"
+    ],
+    "verified_on_lab_by": [
+      "visual_manifest.json file records",
+      "parent cache manifest hashes",
+      "per-user candidate counts against candidate_outer.npz"
+    ]
+  },
+  "note": "Paths in image_analysis and prepared_analysis are relative to the named lab run folder."
+}

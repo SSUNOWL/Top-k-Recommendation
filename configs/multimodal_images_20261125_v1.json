@@ -1,0 +1,90 @@
+{
+  "protocol": "multimodal_images_20261125_v1",
+  "scope": "seed42 image probe and complete catalog tokens, matched N1/N2 development/refit/outer comparison; reuse completed N0; no optional N3-N5 or final submission",
+  "shape": [
+    36043,
+    19547
+  ],
+  "items": 19547,
+  "arms": [
+    "N1",
+    "N2"
+  ],
+  "threads": 4,
+  "model": {
+    "dimension": 256,
+    "dropout": 0.1,
+    "heads": 4
+  },
+  "training": {
+    "seed": 20261125,
+    "additional_seeds_reserved": [
+      20261126,
+      20261127
+    ],
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "user_batch_size": 32,
+    "eval_user_batch_size": 32,
+    "max_epochs": 10,
+    "patience": 2,
+    "gradient_clip": 1.0,
+    "precision": "float32",
+    "cf_standardized_clip": 10.0,
+    "bias_initialization": "logit_of_weighted_training_positive_fraction",
+    "normalization": "U_train/(batch_users*W_train) times weighted BCE sum",
+    "gradient_accumulation": 1
+  },
+  "n0_run": "multimodal_n0_lab_seed42_20261125T130307Z_2430407",
+  "n0_manifest_sha256": "d803fd337b95fc40b86a6b30a179dfd3c9f144db6718c138c79d3e949680fd94",
+  "prepared_run": "multimodal_p0_lab_seed42_20261125T130307Z_2430407",
+  "prepared_manifest_sha256": "57bca82e6364bd07f67d88dbe2dee5b3e3dd44a756a600ba3b80cef25e52420a",
+  "project_lock": "configs/multimodal_images_20261125_v1_project.json",
+  "catalog": {
+    "path": "ssu-data-science-amazon-top-k-recommendation/item_meta.jsonl",
+    "sha256": "fa504996c52ecb12f9d69f2319281b93cd09d31c61515ea9eef05134dd93524d"
+  },
+  "vision": {
+    "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "dimension": 4096,
+    "pool_side": 4,
+    "min_pixels": 65536,
+    "max_pixels": 262144,
+    "shard_items": 128,
+    "dtype": "bfloat16",
+    "cache_dtype": "float16",
+    "readout": "final visual merger",
+    "normalization": "per-token L2 after spatial pooling",
+    "index_sha256": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+    "config_sha256": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+    "processor_sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+  },
+  "images": {
+    "cache_dir": ".cache/vlm_attributes_images_v1",
+    "selection": "MAIN_else_first_record; hi_res_else_large",
+    "timeout_seconds": 15,
+    "max_bytes": 10485760,
+    "max_decode_pixels": 16000000,
+    "attempts": 2,
+    "workers": 8,
+    "minimum_ready_fraction": 0.95
+  },
+  "probe": {
+    "count": 32,
+    "seed": 20261125,
+    "anchors": [
+      1,
+      9,
+      18,
+      34,
+      3406,
+      11391,
+      13965,
+      14106,
+      17484
+    ],
+    "minimum_ready": 16
+  }
+}

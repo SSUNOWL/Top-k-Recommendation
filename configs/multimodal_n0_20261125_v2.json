@@ -1,0 +1,55 @@
+{
+  "protocol": "multimodal_n0_20261125_v2",
+  "arm": "N0",
+  "splits": [
+    "seed42",
+    "fresh20261120"
+  ],
+  "shape": [
+    36043,
+    19547
+  ],
+  "dev_prefix": "multimodal_attention_v2_dev|",
+  "dev_count": 3604,
+  "model": {
+    "dimension": 256,
+    "dropout": 0.1
+  },
+  "training": {
+    "seed": 20261125,
+    "additional_seeds_reserved": [
+      20261126,
+      20261127
+    ],
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "user_batch_size": 32,
+    "eval_user_batch_size": 32,
+    "max_epochs": 10,
+    "patience": 2,
+    "gradient_clip": 1.0,
+    "precision": "float32",
+    "cf_standardized_clip": 10.0,
+    "bias_initialization": "logit_of_weighted_training_positive_fraction",
+    "normalization": "U_train/(batch_users*W_train) times weighted BCE sum",
+    "gradient_accumulation": 1
+  },
+  "threads": 4,
+  "candidate_backend": "historical_cpu_float32_ease_and_separate_top20_top100",
+  "feature_comparison": {
+    "rtol": 0.0001,
+    "atol": 1e-05
+  },
+  "strict_candidate_counts_and_hits": true,
+  "strict_baseline_top20": true,
+  "smoke": {
+    "users": 8,
+    "items": 256,
+    "text_dimension": 384,
+    "steps": 3
+  },
+  "input_lock": "configs/multimodal_n0_20261125_v1_inputs.json",
+  "scope": "P0 and N0 only. No images, rating/review/itemset inputs to N0, user-ID embedding, candidate injection, final submission or automatic hyperparameter search. Frozen 42-feature HGB/LambdaRank are outer comparison controls only. V2 only separates exact float32 EASE retrieval ties from continuous-feature tolerances; historical source/sampling and baseline gates remain.",
+  "rank_validation_policy": "exact_float32_ease_retrieval_ties_v1"
+}

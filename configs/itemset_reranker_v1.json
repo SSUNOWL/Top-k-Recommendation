@@ -1,0 +1,22 @@
+{
+  "experiment_id": "itemset-reranker-v1",
+  "outer_seed": 42,
+  "inner_seed": 20261118,
+  "negative_sample_seed": 271828,
+  "negative_candidates_per_user": 64,
+  "threads": 4,
+  "model": {
+    "loss": "log_loss",
+    "learning_rate": 0.08,
+    "max_iter": 120,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 100,
+    "l2_regularization": 10.0,
+    "early_stopping": false,
+    "random_state": 314159
+  },
+  "arms": ["base", "base_pair", "base_pair_triple"],
+  "bootstrap_seed": 161803,
+  "bootstrap_repetitions": 2000,
+  "scope": "Exploratory seed42 ablation with fixed settings; not independent confirmation or a submission. Inner 10% holdout is removed from all source models and counts. All inner candidate positives plus at most 64 random negatives per user, with inverse-probability weights. No outer labels used for model fitting, feature construction or hyperparameter selection."
+}

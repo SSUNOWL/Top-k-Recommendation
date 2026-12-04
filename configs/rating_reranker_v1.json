@@ -1,0 +1,13 @@
+{
+  "experiment_id": "rating-reranker-v1",
+  "parent_experiment": "experiments/itemset_reranker_v1",
+  "splits": [
+    {"name": "seed42", "outer_seed": 42, "inner_seed": 20261118, "replay_parent": true},
+    {"name": "fresh20261120", "outer_seed": 20261120, "inner_seed": 20261121, "replay_parent": false}
+  ],
+  "arms": ["pair_triple", "rating_stats", "rating_relations", "ratings_all"],
+  "primary_arm": "ratings_all",
+  "rating_features": {"prior_count": 5.0, "low_max": 2.0, "high_min": 4.0},
+  "threads": 4,
+  "scope": "CPU ablation with fixed candidates, all-rating interaction labels, parent tree settings and sampling. Primary arm and both split seeds are locked before evaluation. Fresh means unused random membership, not independent external data. Rating aggregates use fitting interactions only, never catalog aggregate ratings or held-out stars. No substitute/complement labels or hard exclusion rules."
+}

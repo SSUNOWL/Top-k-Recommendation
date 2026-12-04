@@ -1,0 +1,318 @@
+{
+  "protocol": "lecture_e_20261202_v1",
+  "scope": "Stage E of the lecture plan: the candidate policies found by lecture_r1 crossed with the 42 existing features and 12 new retrieval/content features, scored by LambdaRank. The retriever is reloaded from committed checkpoints and never retrained, images are never re-encoded, and no submission file is produced.",
+  "split": "seed42",
+  "shape": [
+    36043,
+    19547
+  ],
+  "items": 19547,
+  "threads": 4,
+  "dev": {
+    "count": 3604,
+    "prefix": "multimodal_attention_v2_dev|",
+    "train_users_sha256": "ce2f3cfb106f710ec2488531748b5a3c609a74022a5836fc86b4ff4f9b81294a",
+    "dev_users_sha256": "9e32196b5cf13f56c5ff0e082e225030d240006af1f4c61b3df084cb56db82b4",
+    "role": "epoch and hyperparameter selection only; dev inner targets never enter a gradient"
+  },
+  "features": {
+    "text": {
+      "path": "experiments/metadata_embeddings/item_minilm.npy",
+      "dimension": 384,
+      "l2_normalized_source": true
+    },
+    "image": "reused from the retriever run cache/siglip, verified by hash",
+    "normalization": "each family L2 normalized independently; zero rows stay zero and carry a missing flag; text and image are never added or compared across spaces"
+  },
+  "evaluation": {
+    "user_block": 512,
+    "top_k": 20,
+    "official_metric": "sum_u |Top20_u cap GT_u| / sum_u min(20, |GT_u|) with every truth kept in the denominator",
+    "tie_break": "descending score, ascending item id"
+  },
+  "retriever": {
+    "arm": "R2",
+    "latent_dimension": 128,
+    "stage_checkpoints": {
+      "inner": "development_best",
+      "outer": "outer_final"
+    },
+    "retrained": false,
+    "why": "R2 (ID plus image) gave the best candidate coverage at every budget in lecture_r1"
+  },
+  "policies": {
+    "arms": [
+      "old",
+      "preserve200",
+      "rrf1000"
+    ],
+    "frozen_policy": "old",
+    "definitions": {
+      "old": {
+        "kind": "old"
+      },
+      "preserve200": {
+        "kind": "preserve",
+        "added": 200
+      },
+      "rrf1000": {
+        "kind": "rrf",
+        "budget": 1000
+      }
+    },
+    "retrieved_width": 1000,
+    "fusion_k": 60,
+    "user_block": 1024,
+    "score_row_chunk": 200000,
+    "measured_in_lecture_r1": {
+      "old": {
+        "mean_candidates": 241.4,
+        "candidate_oracle20": 0.17809472
+      },
+      "preserve200": {
+        "mean_candidates": 404.5,
+        "candidate_oracle20": 0.24710346
+      },
+      "rrf1000": {
+        "mean_candidates": 1000.0,
+        "candidate_oracle20": 0.38185175
+      }
+    },
+    "break_even_conversion": {
+      "preserve200": 0.2527,
+      "rrf1000": 0.1635,
+      "note": "hits needed to match the stored LambdaRank divided by the truths the pool contains; the 2026-11-19 expansion converted 13.9 percent and failed"
+    }
+  },
+  "samples": {
+    "negatives_per_user": 64,
+    "seed": 20261203,
+    "weights": "inverse probability of the per-user negative subsample",
+    "frozen_policy_reuses_stored_rows": true,
+    "selection_on_inner_targets": "none; num_boost_round is fixed, so no epoch or hyperparameter is chosen on any target"
+  },
+  "feature_comparison": {
+    "rtol": 0.0001,
+    "atol": 1e-05
+  },
+  "cf_rank_check": {
+    "ease_rank_ulp_allowance": 64,
+    "maximum_swap_fraction": 0.001,
+    "minimum_allowed_swaps": 32,
+    "float32_epsilon": 1.1920928955078125e-07,
+    "implied_relative_limit": 7.62939453125e-06,
+    "why": "Re-solving EASE is a dense Cholesky inverse of a 19,547 square matrix, so the scores of two items are reproducible only to a few last bits and two runs can order a near tie differently. A rank swap is accepted only when the retrieval score gap inside the swapped window is within the ulp allowance, and every accepted case is recorded with its measured gap and ulp count. The allowance is deliberately above the observed scale rather than fitted to it.",
+    "measured_cases": [
+      {
+        "user": 1053,
+        "ranks": [
+          17,
+          16
+        ],
+        "absolute_gap": 0.0,
+        "ulps": 0.0,
+        "source": "recommendation/fixtures/multimodal_cf_tie_1053.npz, exact tie"
+      },
+      {
+        "user": 2022,
+        "ranks": [
+          33,
+          34
+        ],
+        "absolute_gap": 9.313226e-10,
+        "ulps": 0.71,
+        "source": "recommendation/fixtures/multimodal_cf_neartie_2022.npz"
+      },
+      {
+        "user": 7760,
+        "ranks": [
+          46,
+          47
+        ],
+        "absolute_gap": 1.024455e-08,
+        "ulps": 9.26,
+        "source": "observed in run lecture_e_seed42_20261202T145850Z_3456699"
+      }
+    ],
+    "what_still_fails": [
+      "a changed top-100 membership",
+      "a rank the current retrieval list does not support",
+      "a gap above the allowance, reported with its measured ulp count",
+      "any difference in the other 41 columns beyond the locked tolerance",
+      "more swaps than maximum_swap_fraction of the compared rows"
+    ],
+    "deliberate_difference_from_the_earlier_policy": "The earlier exact_float32_ease_retrieval_ties_v1 policy rejected any non-zero gap. Holding to it would stop a 2.3 million row comparison over a last-bit ordering, so this run bounds the gap and reports it instead."
+  },
+  "arms": {
+    "old_historical": {
+      "policy": "old",
+      "feature_set": "f42",
+      "source": "historical",
+      "label": "stored LambdaRank applied unchanged to the old pool"
+    },
+    "preserve200_historical": {
+      "policy": "preserve200",
+      "feature_set": "f42",
+      "source": "historical",
+      "label": "stored LambdaRank applied unchanged to the preserve200 pool"
+    },
+    "rrf1000_historical": {
+      "policy": "rrf1000",
+      "feature_set": "f42",
+      "source": "historical",
+      "label": "stored LambdaRank applied unchanged to the rrf1000 pool"
+    },
+    "old_f42": {
+      "policy": "old",
+      "feature_set": "f42",
+      "source": "retrained",
+      "label": "E0 control: old pool, 42 features, retrained here"
+    },
+    "old_f54": {
+      "policy": "old",
+      "feature_set": "f54",
+      "source": "retrained",
+      "label": "E3 feature effect without changing candidates"
+    },
+    "preserve200_f42": {
+      "policy": "preserve200",
+      "feature_set": "f42",
+      "source": "retrained",
+      "label": "E1 candidate effect, conservative pool"
+    },
+    "preserve200_f54": {
+      "policy": "preserve200",
+      "feature_set": "f54",
+      "source": "retrained",
+      "label": "E2 candidate plus feature effect, conservative pool"
+    },
+    "rrf1000_f42": {
+      "policy": "rrf1000",
+      "feature_set": "f42",
+      "source": "retrained",
+      "label": "E4 candidate effect, aggressive pool"
+    },
+    "rrf1000_f54": {
+      "policy": "rrf1000",
+      "feature_set": "f54",
+      "source": "retrained",
+      "label": "E5 candidate plus feature effect, aggressive pool"
+    }
+  },
+  "historical": {
+    "name": "lambdarank_seed42",
+    "booster": "experiments/lgbm_ranker_v1/seed42/lgbm_ranker.txt",
+    "gate_arm": "old_historical",
+    "stored_hits": 3687,
+    "stored_official_recall20": 0.062453418253269194
+  },
+  "ranker": {
+    "num_boost_round": 120,
+    "lightgbm": {
+      "shared": {
+        "learning_rate": 0.08,
+        "num_leaves": 15,
+        "min_data_in_leaf": 100,
+        "lambda_l1": 0.0,
+        "lambda_l2": 10.0,
+        "min_gain_to_split": 0.0,
+        "min_sum_hessian_in_leaf": 0.001,
+        "max_depth": -1,
+        "max_bin": 255,
+        "min_data_in_bin": 3,
+        "bin_construct_sample_cnt": 200000,
+        "feature_fraction": 1.0,
+        "bagging_fraction": 1.0,
+        "bagging_freq": 0,
+        "extra_trees": false,
+        "linear_tree": false,
+        "use_missing": false,
+        "zero_as_missing": false,
+        "max_delta_step": 0.0,
+        "num_threads": 4,
+        "force_row_wise": true,
+        "deterministic": true,
+        "seed": 314159,
+        "data_random_seed": 314159,
+        "feature_fraction_seed": 314159,
+        "bagging_seed": 314159,
+        "verbosity": 1
+      },
+      "binary": {
+        "objective": "binary",
+        "boost_from_average": true
+      },
+      "ranker": {
+        "objective": "lambdarank",
+        "label_gain": [
+          0,
+          1
+        ],
+        "lambdarank_truncation_level": 20,
+        "lambdarank_norm": true,
+        "sigmoid": 1.0,
+        "boost_from_average": false
+      }
+    },
+    "source": "configs/lgbm_ranker_v1.json, unchanged"
+  },
+  "schedule": {
+    "enabled": false,
+    "timezone": "Asia/Seoul",
+    "utc_offset_hours": 9,
+    "margin_minutes_before": 15,
+    "margin_minutes_after": 10,
+    "poll_seconds": 30,
+    "report_seconds": 300,
+    "maximum_single_pause_hours": 36,
+    "note": "Optional. The lab container already pauses and resumes this process on its own, so the gate stays off and the run relies on committed checkpoints plus automatic resume. Set enabled true and edit blocked_windows only if a run must additionally avoid wall-clock windows.",
+    "blocked_windows": [
+      {
+        "weekday": "tuesday",
+        "start": "12:00",
+        "end": "18:15",
+        "label": "tuesday class hours"
+      },
+      {
+        "weekday": "wednesday",
+        "start": "12:00",
+        "end": "19:45",
+        "label": "wednesday class hours"
+      },
+      {
+        "weekday": "thursday",
+        "start": "12:00",
+        "end": "18:15",
+        "label": "thursday class hours"
+      },
+      {
+        "weekday": "friday",
+        "start": "10:30",
+        "end": "17:20",
+        "label": "friday class hours"
+      }
+    ],
+    "blocked_ranges": [],
+    "minimum_free_seconds": {
+      "encoder_load": 1200,
+      "arm_start": 600
+    }
+  },
+  "supervisor": {
+    "enabled": true,
+    "max_restarts": 12,
+    "restart_delay_seconds": 60,
+    "restart_delay_growth": 2.0,
+    "maximum_restart_delay_seconds": 900
+  },
+  "retriever_run": "lecture_r1_seed42_20261201T161811Z_2483122",
+  "prepared_run": "multimodal_p0_lab_seed42_20261125T130307Z_2430407",
+  "diagnostics_run": "multimodal_n0_lab_seed42_20261125T130307Z_2430407",
+  "project_lock": "configs/lecture_e_20261202_v1_project.json",
+  "parent_lock": "configs/lecture_e_20261202_v1_parents.json",
+  "resume": {
+    "checkpoint_granularity": "one pool block, one training row block, one booster, one policy evaluation",
+    "on_sigterm": "commit, exit code 3 as INTERRUPTED, resume with the same run id",
+    "container_pause_safe": true
+  }
+}

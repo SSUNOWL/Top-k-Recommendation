@@ -1,0 +1,194 @@
+{
+  "protocol": "lecture_r1_20261202_v1",
+  "scope": "First lecture-plan package: reuse the frozen Qwen token cache and downloaded images, add frozen SigLIP 2 MAIN features, train R0-R3 BPR/VBPR arms on the complete fitting interactions, retrieve over the whole catalog and diagnose candidate policies. No LambdaRank refit, no multi-image arm, no submission.",
+  "split": "seed42",
+  "shape": [
+    36043,
+    19547
+  ],
+  "items": 19547,
+  "arms": [
+    "R0",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "arm_descriptions": {
+    "R0": "item bias + ID latent factors only",
+    "R1": "R0 + projected frozen text features with a per-user text taste vector",
+    "R2": "R0 + projected frozen image features with a per-user visual taste vector",
+    "R3": "R0 + both projected feature families"
+  },
+  "threads": 4,
+  "dev": {
+    "count": 3604,
+    "prefix": "multimodal_attention_v2_dev|",
+    "train_users_sha256": "ce2f3cfb106f710ec2488531748b5a3c609a74022a5836fc86b4ff4f9b81294a",
+    "dev_users_sha256": "9e32196b5cf13f56c5ff0e082e225030d240006af1f4c61b3df084cb56db82b4",
+    "role": "epoch and hyperparameter selection only; dev inner targets never enter a gradient"
+  },
+  "features": {
+    "text": {
+      "path": "experiments/metadata_embeddings/item_minilm.npy",
+      "dimension": 384,
+      "l2_normalized_source": true
+    },
+    "image_arm": "siglip",
+    "image_sources": {
+      "siglip": "cache/siglip/features.npy",
+      "qwen_mean": "cache/qwen_mean/features.npy"
+    },
+    "normalization": "each family L2 normalized independently; zero rows stay zero and carry a missing flag; text and image are never added or compared across spaces"
+  },
+  "encoder": {
+    "model_id": "google/siglip2-so400m-patch14-384",
+    "revision": "main",
+    "low_cost_alternative": "google/siglip2-base-patch16-224",
+    "expected_dimension": 1152,
+    "strict_dimension": true,
+    "dtype": "bfloat16",
+    "cache_dtype": "float16",
+    "batch_items": 16,
+    "shard_items": 256,
+    "images_per_item": 1,
+    "image_variant": "MAIN_else_first_record (frozen parent download manifest)",
+    "readout": "vision tower pooled output, L2 normalized, float16 cache",
+    "pinned_file_hashes": {},
+    "reuse_downloaded_images": true,
+    "redownload": false,
+    "repeat_min_cosine": 0.99,
+    "repeat_check": "cosine between the unit vectors of the batched and the single-image run; a reduced precision tower reorders its sums when the batch shape changes, so an elementwise absolute comparison is not the right criterion. Measured values are kept in analysis/siglip_probe.json. Set dtype float32 if exact repeatability matters more than speed."
+  },
+  "training": {
+    "seed": 20261202,
+    "additional_seeds_reserved": [
+      20261203,
+      20261204
+    ],
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "latent_dimension": 128,
+    "projection_dimension": 128,
+    "l2": 0.0001,
+    "l2_candidates": [
+      1e-05,
+      0.0001,
+      0.001
+    ],
+    "pair_batch_size": 2048,
+    "negatives_per_positive": 4,
+    "hard_negatives_per_positive": 0,
+    "hard_pool": 200,
+    "hard_refresh_epochs": 1,
+    "max_epochs": 50,
+    "patience": 5,
+    "gradient_clip": 5.0,
+    "precision": "float32",
+    "loss": "BPR: -log sigmoid(s_pos - s_neg) with explicit L2 on the involved rows",
+    "positive_definition": "every observed fitting interaction of the stage, rating 1 included",
+    "negative_definition": "uniform items outside the user's fitting history; no target row is read",
+    "epoch_selection": "maximum dev official Recall@20 over the whole catalog; earliest epoch wins ties"
+  },
+  "evaluation": {
+    "user_block": 512,
+    "item_block": 19547,
+    "top_k": 20,
+    "score_dtype": "float32",
+    "tie_break": "lower item id first",
+    "official_metric": "sum_u |Top20_u cap GT_u| / sum_u min(20, |GT_u|) with every truth kept in the denominator"
+  },
+  "retrieval_study": {
+    "budgets": [
+      300,
+      600,
+      1000
+    ],
+    "preserve_old_additions": [
+      200,
+      400
+    ],
+    "fusion": "reciprocal rank fusion, k=60, over the old fused CF ranking and the new model ranking",
+    "neighbour_top": 50,
+    "neighbour_sample_items": 2048,
+    "content_only_budgets": [
+      300,
+      1000
+    ],
+    "returned_top": 100,
+    "returned_note": "only the first returned_top retrieved items per user leave the lab; the policy diagnostics keep per-user hits and sizes for every policy"
+  },
+  "schedule": {
+    "enabled": false,
+    "timezone": "Asia/Seoul",
+    "utc_offset_hours": 9,
+    "margin_minutes_before": 15,
+    "margin_minutes_after": 10,
+    "poll_seconds": 30,
+    "report_seconds": 300,
+    "maximum_single_pause_hours": 36,
+    "note": "Optional. The lab container already pauses and resumes this process on its own, so the gate stays off and the run relies on committed checkpoints plus automatic resume. Set enabled true and edit blocked_windows only if a run must additionally avoid wall-clock windows.",
+    "blocked_windows": [
+      {
+        "weekday": "tuesday",
+        "start": "12:00",
+        "end": "18:15",
+        "label": "tuesday class hours"
+      },
+      {
+        "weekday": "wednesday",
+        "start": "12:00",
+        "end": "19:45",
+        "label": "wednesday class hours"
+      },
+      {
+        "weekday": "thursday",
+        "start": "12:00",
+        "end": "18:15",
+        "label": "thursday class hours"
+      },
+      {
+        "weekday": "friday",
+        "start": "10:30",
+        "end": "17:20",
+        "label": "friday class hours"
+      }
+    ],
+    "blocked_ranges": [],
+    "minimum_free_seconds": {
+      "encoder_load": 1200,
+      "arm_start": 600
+    }
+  },
+  "supervisor": {
+    "enabled": true,
+    "max_restarts": 12,
+    "restart_delay_seconds": 60,
+    "restart_delay_growth": 2.0,
+    "maximum_restart_delay_seconds": 900
+  },
+  "image_run": "multimodal_images_seed42_20261125T134813Z_2553914",
+  "prepared_run": "multimodal_p0_lab_seed42_20261125T130307Z_2430407",
+  "diagnostics_run": "multimodal_n0_lab_seed42_20261125T130307Z_2430407",
+  "reference_run": "multimodal_42_seed42_20261126T121949Z_183663",
+  "project_lock": "configs/lecture_r1_20261202_v1_project.json",
+  "parent_lock": "configs/lecture_r1_20261202_v1_parents.json",
+  "catalog": {
+    "path": "ssu-data-science-amazon-top-k-recommendation/item_meta.jsonl",
+    "sha256": "fa504996c52ecb12f9d69f2319281b93cd09d31c61515ea9eef05134dd93524d"
+  },
+  "images": {
+    "cache_dir": ".cache/vlm_attributes_images_v1"
+  },
+  "resume": {
+    "checkpoint_granularity": "whole epoch for every arm, one shard for image extraction, one stage marker for finished work",
+    "on_sigterm": "commit the running state, exit code 3 as INTERRUPTED, resume with the same run id",
+    "container_pause_safe": true,
+    "supervisor_restarts_on": [
+      "nonzero exit",
+      "killed worker",
+      "host restart while the supervisor lives"
+    ]
+  },
+  "prepared_run_role": "frozen candidate cache (cache/<stage>/batch_*.npz) for the old-pool comparison",
+  "diagnostics_run_role": "locked per-user candidate counts/hits used to cross-check the old pools"
+}
