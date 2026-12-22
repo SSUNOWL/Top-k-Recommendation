@@ -12,12 +12,10 @@
 
 ```mermaid
 flowchart LR
-    A["ItemKNN · EASE<br/>TF-IDF"] --> B["추천 후보<br/>평균 241개"]
-    B --> C["기존 특징 42개<br/>상품 관계 · 평점 · 리뷰"]
-    B --> D["추가 특징 12개<br/>BPR · 이미지 · 텍스트"]
-    C --> E["LightGBM<br/>LambdaRank"]
-    D --> E
-    E --> F["Top 20"]
+    A["추천 후보<br/>평균 241개"] --> B["기존 특징 42개<br/>관계 · 평점 · 리뷰"]
+    A --> C["추가 특징 12개<br/>검색 · 콘텐츠"]
+    B --> D["LambdaRank<br/>상위 20개 선택"]
+    C --> D
 ```
 
 1. **후보 생성** — ItemKNN과 EASE로 함께 이용하는 경향이 있는 상품을 찾고, TF-IDF로 상품명·특성·카테고리가 비슷한 상품을 찾습니다. 세 목록을 합치고 이미 이용한 상품은 제외합니다.
@@ -26,13 +24,13 @@ flowchart LR
 
 ## 후보 확대와 특징 추가를 분리한 실험
 
-세 가지 후보 생성 방식마다 학습 표본과 가중치를 고정하고, 특징 수만 바꿔 두 모델을 학습했습니다. 정답 포함률은 검증 정답 중 후보 목록에 들어온 비율이고, 적중 수는 최종 20개에 남은 정답의 총합입니다.
+세 가지 후보 구성마다 학습 표본과 가중치를 고정하고, 특징 수만 바꿔 두 모델을 학습했습니다. **포함률**은 검증 정답 중 후보 목록에 들어온 비율입니다. 오른쪽 두 열은 각 모델이 최종 20개에서 맞힌 **정답 수**입니다.
 
-| 후보 생성 방식 | 평균 후보 수 | 정답 포함률 | 42개 특징 적중 수 | 54개 특징 적중 수 |
+| 후보 구성 | 평균 후보 수 | 포함률 | 42개 특징 | 54개 특징 |
 | --- | ---: | ---: | ---: | ---: |
 | **기존 후보 유지** | **241.4** | **17.79%** | **3,677** | **3,820** |
-| 기존 후보 ∪ BPR 상위 200개 | 404.5 | 24.69% | 3,672 | 3,824 |
-| 순위 결합(RRF) 상위 1,000개 | 1,000 | 38.16% | 3,631 | 3,796 |
+| 기존 ∪ BPR 상위 200개 | 404.5 | 24.69% | 3,672 | 3,824 |
+| 순위 결합(RRF) | 1,000 | 38.16% | 3,631 | 3,796 |
 
 **왜 3,824건을 맞힌 모델 대신 3,820건을 맞힌 모델을 선택했을까?**
 
@@ -60,10 +58,10 @@ Kaggle 공개 점수는 별도의 평가 데이터에서 얻은 제출 결과입
 
 | 단계 | 구현 |
 | --- | --- |
-| 데이터 분석과 후보 생성 | [데이터 통계](analysis/profile_dataset.py) · [후보 결합](recommendation/candidate_ranking.py) · [후보 정책 비교](recommendation/lecture_e_pools.py) |
-| 이미지와 텍스트 활용 | [이미지 결합 실험](recommendation/run_multimodal_42.py) · [BPR 모델](recommendation/lecture_r1_model.py) · [검색 평가](recommendation/lecture_r1_retrieval.py) |
+| 후보 생성 | [데이터 통계](analysis/profile_dataset.py) · [후보 결합](recommendation/candidate_ranking.py) · [후보 정책 비교](recommendation/lecture_e_pools.py) |
+| 멀티모달 검색 | [이미지 결합 실험](recommendation/run_multimodal_42.py) · [BPR 모델](recommendation/lecture_r1_model.py) · [검색 평가](recommendation/lecture_r1_retrieval.py) |
 | 재정렬 | [54개 특징 계산](recommendation/lecture_e_features.py) · [LambdaRank 학습](recommendation/lecture_e_train.py) · [실험 설정](configs/lecture_e_20261202_v1.json) |
-| 검증과 제출 | [예측 검산과 부트스트랩](reports/lecture_e_20261202_v1/verify_return.py) · [최종 추천 생성](recommendation/export_lecture_e_submission.py) · [제출 형식 테스트](recommendation/test_lecture_e_submission.py) |
+| 검증과 제출 | [검산과 부트스트랩](reports/lecture_e_20261202_v1/verify_return.py) · [최종 추천 생성](recommendation/export_lecture_e_submission.py) · [제출 테스트](recommendation/test_lecture_e_submission.py) |
 
 ## 테스트와 재현 범위
 
