@@ -1,50 +1,79 @@
-# Top-k Recommendation
+# Amazon 패션 상품 Top-20 추천
 
-데이터사이언스 Team Assignment 보고서에 사용한 추천 모델의 구현 코드입니다.
+사용자 **36,043명**의 이용 이력 **615,942건**을 바탕으로 의류·신발·주얼리 19,547개 중 각 사용자가 아직 이용하지 않은 상품 20개를 추천합니다.
 
-## 주요 흐름
+| Kaggle 공개 점수 | 검증 Recall@20 | 특징 42개 → 54개 |
+| :---: | :---: | :---: |
+| **0.06580** | **0.06471** | **적중 143건 증가** |
 
-```text
-ItemKNN · EASE · TF-IDF 후보 생성
-  → 관계·평점·리뷰 특징: 22 → 42개
-  → HGB / LightGBM binary / LambdaRank 비교
-  → F0·F1·F2: 이미지 미사용 / 평균 / attention 비교
-  → R0·R1·R2·R3: ID / 텍스트 / 이미지 / 결합 BPR 비교
-  → R2 검색 정보와 콘텐츠 유사도를 결합한 E단계 비교
-  → E3: 기존 후보 + 54특징 LambdaRank → 사용자별 Top20
+**후보를 더 많이 찾으면 최종 추천도 좋아질까?** 검증 실험에서 사용자당 후보를 평균 241개에서 1,000개로 늘리자 정답 포함률은 두 배 이상 높아졌지만, 최종 20개에 들어간 정답은 24건 줄었습니다. 기존 후보를 유지하고 검색 점수와 이미지·텍스트 유사도를 순위 결정에 활용하자 적중 수가 3,677건에서 3,820건으로 늘었습니다.
+
+## 추천 과정
+
+```mermaid
+flowchart LR
+    A["ItemKNN · EASE<br/>TF-IDF"] --> B["추천 후보<br/>평균 241개"]
+    B --> C["기존 특징 42개<br/>상품 관계 · 평점 · 리뷰"]
+    B --> D["추가 특징 12개<br/>BPR · 이미지 · 텍스트"]
+    C --> E["LightGBM<br/>LambdaRank"]
+    D --> E
+    E --> F["Top 20"]
 ```
 
-최종 제출 코드는 전체 학습 이력으로 특징을 다시 계산하고, 저장된 E3와 R2 모델을 재사용합니다. R2를 전체 데이터로 다시 학습하는 구현은 아닙니다.
+1. **후보 생성** — ItemKNN과 EASE로 함께 이용하는 경향이 있는 상품을 찾고, TF-IDF로 상품명·특성·카테고리가 비슷한 상품을 찾습니다. 세 목록을 합치고 이미 이용한 상품은 제외합니다.
+2. **개인별 선호도 계산** — PyTorch로 구현한 BPR 검색 모델은 사용자·상품 ID와 SigLIP 2 이미지 벡터로 후보에 점수를 매깁니다. 후보와 과거 이용 상품 사이의 유사도는 이미지와 텍스트(MiniLM)에서 각각 계산합니다.
+3. **재정렬** — 기존 42개 특징에 검색 점수·순위, 후보 출처, 이미지·텍스트 유사도 등 12개를 더합니다. LightGBM의 LambdaRank로 사용자별 후보의 상대 순위를 학습하고 상위 20개를 선택합니다.
 
-## 보고서와 코드의 대응
+## 후보 확대와 특징 추가를 분리한 실험
 
-| 내용 | 주요 파일 (`recommendation/` 기준) |
+세 가지 후보 생성 방식마다 학습 표본과 가중치를 고정하고, 특징 수만 바꿔 두 모델을 학습했습니다. 정답 포함률은 검증 정답 중 후보 목록에 들어온 비율이고, 적중 수는 최종 20개에 남은 정답의 총합입니다.
+
+| 후보 생성 방식 | 평균 후보 수 | 정답 포함률 | 42개 특징 적중 수 | 54개 특징 적중 수 |
+| --- | ---: | ---: | ---: | ---: |
+| **기존 후보 유지** | **241.4** | **17.79%** | **3,677** | **3,820** |
+| 기존 후보 ∪ BPR 상위 200개 | 404.5 | 24.69% | 3,672 | 3,824 |
+| 순위 결합(RRF) 상위 1,000개 | 1,000 | 38.16% | 3,631 | 3,796 |
+
+**왜 3,824건을 맞힌 모델 대신 3,820건을 맞힌 모델을 선택했을까?**
+
+BPR 상위 200개를 합치면서 새 후보에서 정답 **77건**을 맞혔지만 기존 후보에서는 **73건**을 덜 맞혔습니다. 전체 차이는 4건이었고, 두 모델의 Recall@20 차이에 대한 95% 신뢰구간은 0을 포함했습니다. 후보를 더 많이 평가할 이점이 뚜렷하지 않아 **기존 후보 + 54개 특징** 조합(`old_f54`, E3)을 제출했습니다.
+
+기존 후보에서 특징 12개를 추가했을 때 Recall@20은 **0.06228 → 0.06471**로 올랐습니다. 검색·이미지·텍스트 정보를 함께 추가했기 때문에 이미지 정보만의 기여도는 이 비교로 알 수 없습니다.
+
+<details>
+<summary><strong>평가 방법과 신뢰구간</strong></summary>
+
+- 사용자별로 이력을 나눠 학습용 556,847건과 검증용 59,095건을 구성했습니다. 재정렬 모델의 학습 표본은 학습용 이력을 한 번 더 분할해 만들었습니다.
+- [공식 Recall@20](recommendation/benchmark_protocol.py)의 분모는 사용자마다 정답을 최대 20개까지 세어 합산한 값입니다. 최종 검증 점수는 3,820 ÷ 59,036입니다.
+- 같은 사용자를 모델별로 짝지어 10,000회 재표집했습니다. 아래 구간은 고정된 모델과 단일 검증 분할(`seed42`)에서 계산했으며, 학습 시드를 바꿨을 때의 변동은 반영하지 않습니다.
+
+| 비교 | 적중 수 차이 | Recall@20 차이 | 95% 신뢰구간 |
+| --- | ---: | ---: | ---: |
+| 기존 후보에서 특징 42개 → 54개 | +143 | +0.002422 | [0.001329, 0.003518] |
+| 54개 특징에서 BPR 상위 200개 합치기 | +4 | +0.000068 | [−0.000777, 0.000932] |
+
+Kaggle 공개 점수는 별도의 평가 데이터에서 얻은 제출 결과입니다. 표의 비교는 모두 내부 검증 결과입니다.
+
+</details>
+
+## 코드 살펴보기
+
+| 단계 | 구현 |
 | --- | --- |
-| 데이터 기본 통계 | [`analysis/profile_dataset.py`](analysis/profile_dataset.py) |
-| CF·콘텐츠 후보 | `itemknn.py`, `ease_cpu_bounded.py`, `ease_gpu.py`, `metadata_hybrid.py`, `candidate_ranking.py` |
-| 상품 집합 관계·22특징 | `itemset_features.py`, `run_itemset_reranker.py` |
-| 평점·리뷰 확장 | `rating_features.py`, `review_features.py`, `run_rating_reranker.py`, `run_review_relation.py` |
-| binary·LambdaRank 비교 | `run_lgbm_ranker.py`, `lgbm_ranker_training.py` |
-| MiniLM 텍스트 표현 | `encode_metadata.py` |
-| Qwen 시각 표현·F0/F1/F2 | `multimodal_images_extract.py`, `run_multimodal_42.py`, `multimodal_42_*.py` |
-| SigLIP 2·BPR R0/R1/R2/R3 | `lecture_r1_features.py`, `lecture_r1_model.py`, `lecture_r1_train.py`, `lecture_r1_retrieval.py`, `run_lecture_r1.py` |
-| 후보 정책 3종 × 42/54특징 | `lecture_e_pools.py`, `lecture_e_features.py`, `lecture_e_train.py`, `run_lecture_e.py` |
-| 최종 E3 예측·제출 형식 검증 | `export_lecture_e_submission.py`, `test_lecture_e_submission.py` |
-| 공식 지표·독립 검산 | `benchmark_protocol.py`, `verify_review_relation.py`, `verify_lgbm_ranker.py` |
-| F·R·E 회수 결과 검산, E paired bootstrap | `reports/*/verify_return.py` |
+| 데이터 분석과 후보 생성 | [데이터 통계](analysis/profile_dataset.py) · [후보 결합](recommendation/candidate_ranking.py) · [후보 정책 비교](recommendation/lecture_e_pools.py) |
+| 이미지와 텍스트 활용 | [이미지 결합 실험](recommendation/run_multimodal_42.py) · [BPR 모델](recommendation/lecture_r1_model.py) · [검색 평가](recommendation/lecture_r1_retrieval.py) |
+| 재정렬 | [54개 특징 계산](recommendation/lecture_e_features.py) · [LambdaRank 학습](recommendation/lecture_e_train.py) · [실험 설정](configs/lecture_e_20261202_v1.json) |
+| 검증과 제출 | [예측 검산과 부트스트랩](reports/lecture_e_20261202_v1/verify_return.py) · [최종 추천 생성](recommendation/export_lecture_e_submission.py) · [제출 형식 테스트](recommendation/test_lecture_e_submission.py) |
 
-`configs/`에는 실제 실험 설정과 입력·소스 해시 검증 목록을 보관합니다. `multimodal_n0_*`, `multimodal_images_*`, `vlm_attributes_io.py` 등의 공통 파일은 위 파이프라인의 import 및 소스 검증에 필요한 의존성으로 포함했습니다. 기존 파일명과 디렉터리 구조를 유지했습니다.
+## 테스트와 재현 범위
 
-## 실행 전제
-
-전체 실험은 Ubuntu 실습 환경의 `.venv-gpu`에서 수행하는 구성입니다. 패키지 의존성은 `requirements.txt`에 정리했으며, PyTorch와 torchvision은 사용하는 CUDA 환경에 맞는 조합이 필요합니다. Qwen 추출기는 코드에서 `transformers==4.57.6`을 확인합니다.
-
-이 저장소는 코드와 설정만 포함합니다. 원본 데이터, 이미지, 임베딩, 분할 파일, 학습 모델, 실험 캐시, 예측 CSV, 회수 결과 압축 파일은 포함하지 않습니다. 실행하려면 각 설정 파일에 지정된 입력과 선행 실험 산출물을 별도로 준비해야 합니다. 입력·소스 해시 검사를 그대로 유지하므로, 저장소를 내려받는 것만으로 전체 실험이 바로 실행되지는 않습니다. `reports/*/verify_return.py`도 해당 회수 결과가 있어야 실행할 수 있습니다.
-
-데이터 없이 제출 형식과 점수 계산을 확인하는 소규모 테스트는 저장소 루트에서 실행합니다.
+Python 3.12 가상환경에서 저장소 루트를 기준으로 실행합니다. [제출 테스트 11개](recommendation/test_lecture_e_submission.py)는 원본 데이터나 GPU 없이 추천 목록의 형식과 점수 계산을 확인합니다.
 
 ```bash
+python -m pip install -r requirements.txt
 python -m unittest discover -s recommendation -p test_lecture_e_submission.py -v
 ```
 
-이 테스트는 전체 데이터 성능 재현이나 새 학습을 수행하지 않습니다. 일부 다른 테스트·준비 코드는 별도로 보관한 입력 및 fixture를 사용합니다.
+전체 실험은 Ubuntu와 CUDA 환경에서 진행했습니다. 저장소에는 코드와 [의존성 목록](requirements.txt), 실험 설정이 있습니다. 전체 학습과 제출 파일 생성에는 원본 데이터, 검증 분할, 이미지·텍스트 임베딩, 모델 가중치 등 [설정에 지정된 입력 파일](configs/lecture_e_submission_20261204_v1.json)이 별도로 필요합니다.
+
+최종 제출 시 전체 학습 이력으로 후보와 관계·리뷰 특징을 다시 계산하고, 학습해 둔 BPR 검색 모델과 LambdaRank를 재사용했습니다. 제출 파일을 검산한 결과 36,043명 모두에게 중복 없이 20개씩 추천했고, 기존 이용 이력과 겹친 상품은 0개였습니다.
